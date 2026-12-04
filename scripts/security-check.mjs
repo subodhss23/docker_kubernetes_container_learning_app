@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
+const page = await browser.newPage();
+await page.goto('http://localhost:3014/login?next=https://example.com/evil', { waitUntil: 'domcontentloaded' });
+await page.getByText('Maya Chen').first().click();
+await page.waitForTimeout(1500);
+console.log('open redirect lands', page.url());
+const page2 = await browser.newPage();
+await page2.goto('http://localhost:3014/login?next=//evil.example', { waitUntil: 'domcontentloaded' });
+await page2.getByText('Maya Chen').first().click();
+await page2.waitForTimeout(1500);
+console.log('protocol-relative lands', page2.url());
+await browser.close();

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STEVEDORE — Technical & Product Overview</title>
+  <style>
+    :root {
+      --bg: #0b0f0e; --panel: #111715; --panel2: #17201c; --line: #26322c; --line2: #34443b;
+      --ink: #ecf0e9; --ink2: #a7b4aa; --ink3: #738077; --lime: #c8f169; --amber: #f2b84b;
+      --coral: #ff6f61; --ice: #7cc7e8; --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif; --serif: "Source Serif 4", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11,15,14,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    header .wrap { height: 62px; display: flex; align-items: center; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .08em; }
+    .mark { width: 26px; height: 26px; display: grid; gap: 2px; align-content: center; }
+    .mark i { display: block; height: 5px; border: 1px solid var(--lime); background: rgba(200,241,105,.1); }
+    .mark i:nth-child(2) { margin: 0 4px; }
+    .mark i:nth-child(3) { margin: 0 8px; background: var(--lime); }
+    nav { margin-left: auto; display: flex; gap: 18px; font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+    nav a:hover { color: var(--lime); }
+    .hero { padding: 72px 0 40px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 42px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 600 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink3); }
+    .eyebrow::before { content: ""; width: 14px; height: 1px; background: var(--lime); }
+    h1 { font-size: clamp(42px, 5.4vw, 76px); line-height: .98; letter-spacing: -.055em; margin: 15px 0 18px; max-width: 12ch; }
+    .lede { color: var(--ink2); font-size: 15px; max-width: 56ch; }
+    .btn { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 13px; border: 1px solid var(--line2); background: var(--panel2); font: 650 12px var(--sans); }
+    .btn.primary { background: var(--lime); color: #10150f; border-color: var(--lime); }
+    .hero-img { border: 1px solid var(--line2); background: var(--panel); box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+    .hero-img img { display: block; width: 100%; height: auto; }
+    .caption { padding: 8px 10px; border-top: 1px solid var(--line); font: 9px var(--mono); color: var(--ink3); letter-spacing: .08em; }
+    .stats { display: grid; grid-template-columns: repeat(5,1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 26px 0 0; }
+    .stats div { padding: 16px 14px; border-right: 1px solid var(--line); }
+    .stats div:last-child { border-right: 0; }
+    .stats b { display: block; font: 500 26px var(--mono); color: var(--lime); letter-spacing: -.05em; }
+    .stats span { display: block; font: 8px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); margin-top: 3px; }
+    section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+    h2 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -.04em; margin: 10px 0 12px; max-width: 20ch; }
+    h3 { font-size: 17px; letter-spacing: -.02em; margin: 0 0 7px; }
+    p { color: var(--ink2); margin: 0 0 12px; }
+    .muted { color: var(--ink3); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+    .card { border: 1px solid var(--line); background: var(--panel); padding: 17px; }
+    .card ul { margin: 8px 0 0; padding-left: 16px; color: var(--ink2); font-size: 12.5px; }
+    .card li { margin: 4px 0; }
+    .tag { display: inline-block; border: 1px solid var(--line); padding: 0 5px; font: 9px var(--mono); color: var(--ink3); }
+    .flow { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-top: 20px; }
+    .flow div { border: 1px solid var(--line); background: var(--panel); padding: 13px; position: relative; }
+    .flow div::after { content: "→"; position: absolute; right: -12px; top: 50%; color: var(--lime); font: 13px var(--mono); }
+    .flow div:last-child::after { content: ""; }
+    .flow b { display: block; font-size: 12px; }
+    .flow span { display: block; color: var(--ink3); font: 9px var(--mono); margin-top: 4px; }
+    .code { background: #080c0a; border: 1px solid var(--line); padding: 12px; font: 10px/1.7 var(--mono); color: var(--ink2); overflow: auto; white-space: pre; }
+    .code .k { color: var(--lime); } .code .s { color: var(--amber); } .code .c { color: var(--ink3); }
+    .table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .table th { text-align: left; font: 8px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); border-bottom: 1px solid var(--line); padding: 7px 8px; }
+    .table td { border-bottom: 1px solid var(--line); padding: 7px 8px; vertical-align: top; }
+    .table td:first-child { color: var(--ink); font-family: var(--mono); font-size: 10px; }
+    .schema { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+    .schema div { border: 1px solid var(--line); background: var(--panel); padding: 11px; }
+    .schema b { display: block; font: 10px var(--mono); color: var(--lime); margin-bottom: 5px; }
+    .schema span { display: block; font-size: 10.5px; color: var(--ink3); line-height: 1.5; }
+    .shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .shot-grid img { width: 100%; border: 1px solid var(--line); display: block; }
+    .shot-grid .wide { grid-column: span 2; }
+    .quote { border-left: 2px solid var(--lime); padding-left: 14px; font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--ink); }
+    .callout { border: 1px solid var(--line); border-left: 2px solid var(--amber); background: rgba(242,184,75,.06); padding: 12px; color: var(--ink2); font-size: 12px; }
+    .price { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 18px; }
+    .price div { border: 1px solid var(--line); padding: 16px; background: var(--panel); }
+    .price div.featured { border-color: var(--lime); }
+    .price b { display: block; font: 500 28px var(--mono); letter-spacing: -.04em; }
+    .price em { font-style: normal; font: 9px var(--mono); color: var(--ink3); }
+    footer { padding: 28px 0 50px; color: var(--ink3); font: 10px var(--mono); }
+    .links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+    .links a { color: var(--ice); }
+    @media (max-width: 900px) {
+      .hero, .grid2 { grid-template-columns: 1fr; }
+      .grid3, .schema, .stats, .price { grid-template-columns: 1fr 1fr; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      .flow div::after { display: none; }
+      .shot-grid { grid-template-columns: 1fr; }
+      .shot-grid .wide { grid-column: span 1; }
+      nav { display: none; }
+      section { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+<div style="background:#2a2410;border-bottom:1px solid #6b551d;color:#f2b84b;font:10px var(--mono);letter-spacing:.08em;text-align:center;padding:7px 12px">INTERNAL ONLY · NOT SERVED BY THE APP · DO NOT LINK FROM CUSTOMER SURFACES</div>
+<header><div class="wrap">
+  <a class="brand" href="#top"><span class="mark"><i></i><i></i><i></i></span>STEVEDORE</a>
+  <nav><a href="#who">Who</a><a href="#surface">Surface</a><a href="#engine">Engine</a><a href="#data">Data</a><a href="#security">Security</a><a href="#money">Money</a><a href="#docs">Docs</a></nav>
+</div></header>
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">100 hours · containers + kubernetes · no videos</span>
+        <h1>Every platform has a bad night. Learn to fix it.</h1>
+        <p class="lede">STEVEDORE is a simulated enterprise platform team. You get the dashboard, the terminal, the pager, and the incidents. Commands change a real state machine; charts, logs, health, revisions, backups, and checks follow. The host is never touched.</p>
+        <p><a class="btn primary" href="#surface">See the console</a> <a class="btn" href="README.md">README</a> <a class="btn" href="prompt.md">Build brief</a></p>
+      </div>
+      <div class="hero-img"><img src="docs/screenshots/command-center.png" alt="STEVEDORE Command Center" /><div class="caption">REAL CAPTURE · SIMULATED CLUSTER · 02:14 UTC</div></div>
+    </div>
+    <div class="stats">
+      <div><b>72</b><span>lessons & labs</span></div>
+      <div><b>20</b><span>incidents</span></div>
+      <div><b>3</b><span>capstones</span></div>
+      <div><b>100h</b><span>focused path</span></div>
+      <div><b>0</b><span>host executions</span></div>
+    </div>
+  </div>
+
+  <section id="who"><div class="wrap">
+    <span class="eyebrow">Who is this for</span>
+    <h2>People who get paged, or want to.</h2>
+    <div class="grid3">
+      <div class="card"><h3>SRE / Platform / DevOps</h3><p>You can use a terminal. You have never owned the production cluster. You want the reps without the blast radius.</p><ul><li>Practice rollback, recovery, failover</li><li>Read SLOs and logs like evidence</li><li>Build on-call judgment</li></ul></div>
+      <div class="card"><h3>Backend devs</h3><p>You can write a Dockerfile. A CrashLoopBackOff still ruins your afternoon. You want the mental model, not another glossary.</p><ul><li>Containers, pods, health, scheduling</li><li>Debug from logs, events, exit codes</li><li>Ship a canary and roll it back</li></ul></div>
+      <div class="card"><h3>Career switchers</h3><p>You finished a Docker course and need a portfolio-grade story. 72 labs and 20 incidents are a story.</p><ul><li>Free Module 1 + 2 incidents</li><li>Readiness score, XP, debriefs</li><li>No fake certificate</li></ul></div>
+    </div>
+  </div></section>
+
+  <section id="surface"><div class="wrap">
+    <span class="eyebrow">The product surface</span>
+    <h2>Ten tabs. One state machine.</h2>
+    <p>Every screen is fed by the same simulation. There is no screenshot data and no second source of truth.</p>
+    <div class="grid3">
+      <div class="card"><h3>Command Center</h3><p>Availability, error budget, ready pods, p99, nodes, backup coverage, restart rate, live events, cluster pulse, node heatmap, rollout strip.</p></div>
+      <div class="card"><h3>Incidents</h3><p>SEV queue, sitrep, metrics, logs, evidence, hints, runbook, embedded terminal, live checks, resolution debrief, postmortem draft.</p></div>
+      <div class="card"><h3>Clusters</h3><p>Control plane, etcd, nodes, conditions, capacity, cordon/drain/replace, certificates, failover, namespaces, events.</p></div>
+      <div class="card"><h3>Workloads</h3><p>Overview, pods, health timeline, revisions, logs, metrics, YAML, config; scale, restart, rollback, delete pod.</p></div>
+      <div class="card"><h3>Deploy</h3><p>Multi-region canary/rolling/blue-green, preflight, revision diff, promote, pause, abort, rollback.</p></div>
+      <div class="card"><h3>Registry</h3><p>Repos, tags, digests, size, layers, scan findings, deploy link, digest copy.</p></div>
+      <div class="card"><h3>Observability</h3><p>PromQL-lite, log histogram, facets, live tail, previous logs, saved searches, log alerts, trace waterfall, SLOs, alerts.</p></div>
+      <div class="card"><h3>Recovery</h3><p>Coverage matrix, policies, runs, restore points, preflight, typed confirm, checksums, RPO/RTO, DR drills, history.</p></div>
+      <div class="card"><h3>Terminal</h3><p>kubectl, docker, helm, etcdctl, velero, vela, stern, crictl, journalctl, Linux; completion, history, streams, mobile keys.</p></div>
+      <div class="card"><h3>Academy</h3><p>12 modules, 72 labs, 20 incidents, 3 capstones, 2 assessments, progress, readiness, XP, and a 12-card spaced-review drill deck.</p></div>
+      <div class="card"><h3>Game Day</h3><p>Kill a pod, ship a bad image, or drain a node on purpose; blast-radius preview, audit trail, and the incident queue ready.</p></div>
+      <div class="card"><h3>Postmortems</h3><p>Structured incident write-up, timeline, root cause, owned action items, completeness score, Markdown export.</p></div>
+      <div class="card"><h3>Settings</h3><p>Profile, plan, theme/density/reduced motion, analytics consent, notification prefs, reset/export, shortcuts.</p></div>
+      <div class="card"><h3>Auth / billing</h3><p>Demo identity + signed session; Google OAuth when configured; Stripe Checkout when configured; labelled demo activation otherwise.</p></div>
+    </div>
+    <div class="shot-grid" style="margin-top:14px">
+      <img class="wide" src="docs/screenshots/incident-terminal.png" alt="Incident workspace with terminal" />
+      <img src="docs/screenshots/observability-logs.png" alt="Log explorer" />
+      <img src="docs/screenshots/recovery.png" alt="Recovery coverage matrix" />
+    </div>
+  </div></section>
+
+  <section id="engine"><div class="wrap">
+    <span class="eyebrow">Under the hood</span>
+    <h2>A state machine, not a slide deck.</h2>
+    <div class="grid2">
+      <div>
+        <p>The browser owns a deterministic simulation. A 3-second tick advances the clock, metrics, probes, rollouts, and backup schedules. Commands are pure-ish functions over state: <span class="tag">scale</span> <span class="tag">set env</span> <span class="tag">rollout</span> <span class="tag">restore</span>. The terminal and the UI call the same action layer.</p>
+        <div class="flow">
+          <div><b>Signal</b><span>dashboard / logs / alert</span></div>
+          <div><b>Hypothesis</b><span>read evidence</span></div>
+          <div><b>Command</b><span>mutate state</span></div>
+          <div><b>Verify</b><span>checks + debrief</span></div>
+        </div>
+        <p style="margin-top:18px">The state covers clusters, nodes, namespaces, workloads, pods, containers, probes, revisions, logs, alerts, SLOs, incidents, backups, restore points, DR drills, change freezes, and audit.</p>
+      </div>
+      <div class="code"><span class="c">// simplified command path</span>
+<span class="k">const</span> next = reduce(state, {
+  type: <span class="s">'ROLLBACK_REVISION'</span>,
+  id: workload.id,
+  revision: <span class="s">3</span>
+});
+<span class="c">// new revision is created, pods replaced,</span>
+<span class="c">// event + audit emitted, checks re-evaluated</span>
+setState(next);</div>
+    </div>
+    <div class="grid3" style="margin-top:16px">
+      <div class="card"><h3>Terminal</h3><p>xterm.js + a JS interpreter. Tokenizer supports quotes, flags, pipes, <code>&amp;&amp;</code>, redirection, heredocs. A virtual FS holds manifests and lab assets. No host execution, no network.</p></div>
+      <div class="card"><h3>Charts</h3><p>Custom SVG primitives (time series, sparkline, bars, donut, gauge, heatmap, topology, timeline, waterfall, histogram, coverage). Pure selectors, deterministic downsampling, keyboard table fallback.</p></div>
+      <div class="card"><h3>Auth / billing</h3><p>HMAC-signed HttpOnly session. Google OAuth state + PKCE when configured. Stripe Checkout/confirm/webhook when configured. Demo activation is labelled; no card form.</p></div>
+    </div>
+  </div></section>
+
+  <section id="data"><div class="wrap">
+    <span class="eyebrow">Data schema</span>
+    <h2>Local-first now. Postgres-shaped later.</h2>
+    <div class="grid2">
+      <div>
+        <h3>Local (v1.0.0 dev)</h3>
+        <div class="code">localStorage
+  stevedore:v1:sim        <span class="c">// full world + logs + backups</span>
+  stevedore:v1:progress   <span class="c">// lessons, incidents, XP, quizzes</span>
+  stevedore:v1:prefs      <span class="c">// theme, density, analytics</span>
+  stevedore:v1:history    <span class="c">// terminal command history</span>
+  stevedore:v1:log-searches</div>
+        <p style="margin-top:10px">No database is required for `npm run dev`. Reset simulation and reset progress are separate actions because they clear different things.</p>
+      </div>
+      <div>
+        <h3>Postgres (production seam)</h3>
+        <p>The repo ships <code>db/schema.sql</code> with <b>74 tables, enums, indexes, and 59 RLS policies</b>, plus <code>data_schema.md</code>. High-volume logs/metrics/traces stay in Loki/Prometheus/Tempo; Postgres stores metadata, policies, saved searches, alert rules, and audit.</p>
+        <div class="schema">
+          <div><b>identity</b><span>orgs, users, memberships, invites</span></div>
+          <div><b>platform</b><span>regions, clusters, nodes, namespaces, workloads, pods, services, images</span></div>
+          <div><b>releases</b><span>revisions, rollouts, change freezes</span></div>
+          <div><b>recovery</b><span>policies, runs, restore points, restores, drills, verifications</span></div>
+          <div><b>learning</b><span>modules, lessons, attempts, incidents, capstones, assessments, skills</span></div>
+          <div><b>billing</b><span>plans, subscriptions, entitlements, invoices, stripe_events</span></div>
+          <div><b>observability</b><span>log sources, saved searches, alert rules, SLOs</span></div>
+          <div><b>ops</b><span>audit, feature flags, analytics metadata</span></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="backend"><div class="wrap">
+    <span class="eyebrow">Backend / API</span>
+    <h2>Thin server. Honest boundaries.</h2>
+    <table class="table">
+      <tr><th>Route</th><th>What it does</th></tr>
+      <tr><td>/api/health</td><td>Health JSON for Podman/systemd/probes.</td></tr>
+      <tr><td>/api/auth/demo</td><td>Set a signed HttpOnly demo session for Maya or Sam.</td></tr>
+      <tr><td>/api/auth/google/start</td><td>State + PKCE redirect to Google when keys exist.</td></tr>
+      <tr><td>/api/auth/google/callback</td><td>Exchange code, fetch profile, set session.</td></tr>
+      <tr><td>/api/auth/logout</td><td>Clear the session cookie.</td></tr>
+      <tr><td>/api/billing/checkout</td><td>Create Stripe Checkout session when configured.</td></tr>
+      <tr><td>/api/billing/confirm</td><td>Verify a checkout session, update signed entitlement.</td></tr>
+      <tr><td>/api/billing/demo-upgrade</td><td>Labelled demo entitlement; never a fake card form.</td></tr>
+      <tr><td>/api/billing/webhook</td><td>Signature-verified Stripe event; production writes idempotently.</td></tr>
+    </table>
+    <p class="muted" style="margin-top:12px;font-size:12px">Server-side gating is real: paid lesson/incident pages are only rendered when the signed session says Pro/Team. The client cannot fetch paid content by URL.</p>
+  </div></section>
+
+  <section id="security"><div class="wrap">
+    <span class="eyebrow">Security & honesty</span>
+    <h2>No host. No fake. No leaked keys.</h2>
+    <div class="grid3">
+      <div class="card"><h3>Terminal boundary</h3><p>Pure interpreter. No shell, no filesystem outside the virtual FS, no network from commands. Destructive actions require confirmation and are audited.</p></div>
+      <div class="card"><h3>Auth / billing</h3><p>HttpOnly, SameSite=Lax, HMAC-signed session; `Secure` only on HTTPS app URLs. Google state + PKCE. Stripe signature verification; no card details in app. No open redirects.</p></div>
+      <div class="card"><h3>Data / analytics</h3><p>No raw command text, log content, or PII in PostHog. Consent-aware, no-op without a key. Simulation data is synthetic; no real company or customer data.</p></div>
+    </div>
+    <div class="callout" style="margin-top:12px"><b>Not production-verified:</b> live Google OAuth, Stripe, and PostHog were not tested with credentials in this environment. Postgres is a documented seam, not a connected dependency. Capstones/assessments are self-attested. The docs say so.</div>
+  </div></section>
+
+  <section id="money"><div class="wrap">
+    <span class="eyebrow">How it makes money</span>
+    <h2>Free dock. Paid 100 hours.</h2>
+    <div class="price">
+      <div><b>Free</b><em>Apprentice</em><p>Module 1 (6 labs), 2 incidents, staging cluster, full terminal, read-only prod/logs.</p></div>
+      <div class="featured"><b>$24<span style="font-size:11px;color:var(--ink3)">/mo</span></b><em>Operator · $199/yr</em><p>12 modules, 72 labs, 20 incidents, 3 capstones, deploy/rollback, full logs/traces/SLOs, Recovery + DR.</p></div>
+      <div><b>$99<span style="font-size:11px;color:var(--ink3)">/mo</span></b><em>Platform Team · 5 seats</em><p>Everything in Pro, shared billing, onboarding call. Seat admin is a documented follow-up.</p></div>
+    </div>
+    <p style="margin-top:14px">No countdowns, no fake scarcity, no fake card form. Stripe handles real billing when configured; demo activation is clearly labelled.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <span class="eyebrow">Evidence</span>
+    <h2>Verified, not vibes.</h2>
+    <table class="table">
+      <tr><th>Gate</th><th>Result</th></tr>
+      <tr><td>npm run build</td><td>PASS — Next.js 16.4.6, standalone output, static assets prepared.</td></tr>
+      <tr><td>npm test</td><td>PASS — 12/12; seed, actions, selectors, terminal, Game Day, drills, all 20 incident fixes, all 72 lesson solutions.</td></tr>
+      <tr><td>Browser smoke</td><td>PASS — every route, 72 lessons, 20 incidents, 5 extras, mobile 390, light theme, 0 console errors.</td></tr>
+      <tr><td>npm start</td><td>PASS — standalone server on 3014, demo login, static assets, health.</td></tr>
+      <tr><td>Containerfile</td><td>Multi-stage Node 20 Alpine, non-root, port 3014, healthcheck, static assets.</td></tr>
+    </table>
+  </div></section>
+
+  <section id="docs"><div class="wrap">
+    <span class="eyebrow">Docs</span>
+    <h2>Everything is written down.</h2>
+    <div class="links">
+      <a href="prd.md">PRD</a><a href="technical_architect.md">Technical architect</a><a href="technical_design.md">Technical design</a><a href="design.md">Design system</a><a href="user_stories.md">User stories</a><a href="tests.md">Tests</a><a href="testcases.md">Test cases</a><a href="features_backlogs.md">Features & backlog</a><a href="features.md">Feature inventory</a><a href="product_backlog.md">Backlog</a><a href="instructions.md">Setup</a><a href="production.md">Production runbook</a><a href="marketing.md">Marketing</a><a href="design_review.md">Design audit</a><a href="security.md">Security</a><a href="curriculum.md">Curriculum</a><a href="runbooks.md">Runbooks</a><a href="data_schema.md">Data schema</a><a href="db/schema.sql">Postgres DDL</a><a href="prompt.md">Build brief</a><a href="todolist.md">Build log</a><a href="changelog.md">Changelog</a>
+    </div>
+    <p class="muted" style="margin-top:18px;font:10px var(--mono);color:var(--ink3)">STEVEDORE · simulated clusters · synthetic data · Vela Systems is fictional · 2026</p>
+  </div></section>
+</main>
+<footer><div class="wrap">STEVEDORE — the container ops simulator. No real Kubernetes, Docker daemon, or host was harmed in the making of this dashboard.</div></footer>
+</body>
+</html>

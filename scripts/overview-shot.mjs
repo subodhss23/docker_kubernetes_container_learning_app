@@ -1,0 +1,14 @@
+import { chromium } from 'playwright-core';
+import { pathToFileURL } from 'node:url';
+const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const errors = [];
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+page.on('pageerror', (e) => errors.push(e.message));
+await page.goto(pathToFileURL(process.cwd() + '/overview.html').href, { waitUntil: 'networkidle' });
+await page.waitForTimeout(500);
+await page.screenshot({ path: 'docs/screenshots/overview.png', fullPage: false });
+console.log('title', await page.title());
+console.log('h1', await page.locator('h1').innerText());
+console.log('errors', errors);
+await browser.close();
